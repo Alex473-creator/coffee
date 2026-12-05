@@ -25,7 +25,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Unbounded:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================================
@@ -228,6 +228,7 @@ button { font: inherit; color: inherit; }
   gap: var(--gap);
   min-height: clamp(58px, 5vw, 96px);
 }
+.site-head__inner .brand { margin-right: auto; }
 .brand {
   display: inline-flex;
   align-items: baseline;
@@ -281,8 +282,32 @@ button { font: inherit; color: inherit; }
 .nav__cta:hover { background: var(--accent); color: #f0ece2; }
 
 @media (max-width: 860px) {
-  .nav a:not(.nav__cta) { display: none; }
   .brand small { display: none; }
+  .site-head__inner { flex-wrap: wrap; min-height: 0; row-gap: 0; }
+  .brand { padding-block: 8px; }
+  .nav {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    border-top: 1px solid var(--line);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .nav a::after { display: none; }
+  .nav__cta { min-height: 40px; padding-inline: 16px; font-size: 13px; }
 }
 
 /* ============================================================
@@ -912,7 +937,6 @@ button { font: inherit; color: inherit; }
   opacity: 0;
   transform: translateY(18px);
   transition: opacity .7s var(--ease), transform .7s var(--ease);
-  will-change: opacity, transform;
 }
 .reveal.is-in { opacity: 1; transform: none; }
 
@@ -924,6 +948,121 @@ button { font: inherit; color: inherit; }
   }
   .reveal { opacity: 1; transform: none; }
   .card:hover { transform: none; }
+}
+
+/* ============================================================
+   15. МОБИЛЬНАЯ ОПТИМИЗАЦИЯ
+   ============================================================ */
+
+/* якоря навигации не заезжают под липкую шапку */
+section[id], #top { scroll-margin-top: clamp(96px, 15vw, 124px); }
+
+/* декоративные пятна и полосы не должны давать горизонтальный скролл */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+
+/* fixed-фон на телефонах заставляет перерисовывать страницу при каждом скролле */
+@media (max-width: 900px), (hover: none) {
+  body { background-attachment: scroll; }
+}
+
+/* на тач-экранах нет :hover — убираем «залипшие» подъёмы и подсветки */
+@media (hover: none) {
+  .card:hover { transform: none; border-color: var(--line); }
+  .review:hover { border-color: var(--line); }
+  .link-arrow:hover { gap: 8px; }
+  .btn--solid:hover, .btn--ghost:hover, .nav__cta:hover { background: inherit; }
+  .btn--solid:hover { background: var(--accent); border-color: var(--accent); }
+}
+
+a, button, .card { touch-action: manipulation; }
+
+@media (max-width: 620px) {
+  :root {
+    --pad: 18px;
+    --gap: 14px;
+    --f-sm: 13px;
+    --f-xs: 11.5px;
+  }
+
+  .sec { padding-block: clamp(30px, 7vw, 52px); }
+  .sec--tight { padding-block: clamp(24px, 6vw, 40px); }
+  #about { padding-top: 0; }
+  .sec__head { gap: 10px; padding-bottom: 14px; margin-bottom: 22px; }
+  .sec__title { line-height: 1; }
+
+  /* hero: не растягиваем на весь экран, иначе на телефоне всё жмётся к центру */
+  .hero { min-height: 0; align-items: start; padding-block: clamp(20px, 5vw, 30px) clamp(22px, 6vw, 34px); }
+  .hero__inner { gap: 16px; }
+  .hero__actions { gap: 10px; }
+  .hero__actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px; min-height: 48px; font-size: 12px; }
+
+  /* метаданные: две колонки вместо трёх простыней, телефон отдельной строкой */
+  .hero__meta { grid-template-columns: 1fr 1fr; gap: 12px 16px; padding-top: 16px; margin-top: 0; }
+  .hero__meta > div + div { border-top: 0; padding-top: 0; }
+  .hero__meta > div:last-child {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .hero__meta dt { margin-bottom: 6px; }
+  .hero__meta dd { font-size: 14px; }
+
+  /* меню: две плотные колонки, цена уходит на вторую строку — ничего не наезжает */
+  .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards--text .card__body { padding: 12px 12px 14px; gap: 3px; justify-content: start; }
+  .card__row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .card__dots { display: none; }
+  .cards--text .card__name { font-size: 13.5px; line-height: 1.2; }
+  .cards--text .card__price { font-size: 14px; }
+  .cards--text .card__desc { font-size: 12.5px; line-height: 1.3; }
+  .cat__head { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 14px; }
+  .cat__note { text-align: left; }
+
+  /* прайс-листы */
+  .pricelist li { padding-block: 12px; }
+  .pricelist .pl__price { font-size: 13px; }
+  .menu__foot { margin-top: 20px; padding-top: 16px; gap: 8px; }
+
+  /* доставка */
+  .delivery { padding: 20px 18px; gap: 18px; }
+  .delivery__title { font-size: clamp(24px, 7vw, 34px); }
+  .delivery__phone { font-size: clamp(22px, 6.4vw, 30px); }
+  .delivery__features { gap: 12px; }
+  .delivery__schedule { gap: 14px 16px; }
+  .delivery__schedule b { font-size: 13px; }
+  .delivery__schedule span { font-size: 10.5px; }
+
+  /* отзывы, локация, футер */
+  .review { padding: 18px; gap: 12px; }
+  .reviews__foot { gap: 14px; margin-top: 18px; padding-top: 16px; }
+  .rating__num { font-size: 34px; }
+  .link-arrow { min-height: 40px; }
+  .info-block + .info-block { margin-top: 20px; }
+  .hours li { padding-block: 11px; }
+  .site-foot { padding-block: 28px; }
+  .site-foot__grid { gap: 22px; }
+  .site-foot__col { gap: 2px; }
+  .site-foot__col a { min-height: 36px; display: flex; align-items: center; }
+  .site-foot__bottom { margin-top: 24px; }
+}
+
+@media (max-width: 400px) {
+  :root { --pad: 15px; }
+  .hero__title { font-size: clamp(40px, 12.4vw, 54px); }
+  .cards--text .card__name { font-size: 12.5px; }
+  .cards--text .card__desc { font-size: 11.5px; }
+  .cards--text .card__price { font-size: 13px; }
+  .stats b { font-size: 22px; }
+  .btn { letter-spacing: .04em; }
+}
+
+/* телефон в горизонтальной ориентации: не заставляем хиро занимать пол-экрана */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { min-height: 0; padding-block: 24px; }
+  .hero__title { font-size: clamp(32px, 7vw, 56px); }
+  .hero__meta { display: none; }
 }
 
 </style>
@@ -966,8 +1105,8 @@ button { font: inherit; color: inherit; }
       <a href="#delivery">Доставка</a>
       <a href="#reviews">Отзывы</a>
       <a href="#location">Контакты</a>
-      <a class="nav__cta" href="tel:+79823483727">Заказать</a>
     </nav>
+    <a class="nav__cta" href="tel:+79823483727">Заказать</a>
   </div>
 </header>
 
@@ -1018,8 +1157,8 @@ button { font: inherit; color: inherit; }
           <img src="referense.jpg"
                alt="Кофейня на Гагарина, 10 — зал и витрина"
                width="1600" height="1200" loading="lazy"
+               decoding="async"
                onerror="this.remove()">
-          <span class="frame__label">Фото: зал и витрина</span>
         </div>
         <div class="split__body about__body reveal">
           <h3 class="about__title">Кофе, который<br>не надо объяснять</h3>
@@ -1177,12 +1316,12 @@ button { font: inherit; color: inherit; }
       <div class="cat">
         <div class="cat__head">
           <h3 class="cat__name"><i>04</i> Добавки</h3>
-          <p class="cat__note">Специи и сахар — бесплатно</p>
+          <p class="cat__note">Специи — 20 ₽, сахар — бесплатно</p>
         </div>
         <ul class="pricelist">
-          <li><span class="pl__name">Корица</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
-          <li><span class="pl__name">Кардамон</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
-          <li><span class="pl__name">Мускатный орех</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
+          <li><span class="pl__name">Корица</span><span class="pl__dots"></span><span class="pl__price">20 ₽</span></li>
+          <li><span class="pl__name">Кардамон</span><span class="pl__dots"></span><span class="pl__price">20 ₽</span></li>
+          <li><span class="pl__name">Мускатный орех</span><span class="pl__dots"></span><span class="pl__price">20 ₽</span></li>
           <li><span class="pl__name">Сахар</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
           <li><span class="pl__name">Какао-топпинг</span><span class="pl__dots"></span><span class="pl__price">20 ₽</span></li>
           <li><span class="pl__name">Маршмеллоу</span><span class="pl__dots"></span><span class="pl__price">40 ₽</span></li>
@@ -1390,7 +1529,7 @@ button { font: inherit; color: inherit; }
       <div class="site-foot__col">
         <h3>Связаться</h3>
         <a href="tel:+79823483727">+7 982 348-37-27</a>
-        <a href="/cdn-cgi/l/email-protection#5e33372c3f27011f1e312b2a32313135703d3133"><span class="__cf_email__" data-cfemail="3a5753485b43657b7a554f4e5655555114595557">[email&#160;protected]</span></a>
+        <a href="/cdn-cgi/l/email-protection#0c61657e6d75534d4c63797860636367226f6361"><span class="__cf_email__" data-cfemail="a1ccc8d3c0d8fee0e1ced4d5cdcececa8fc2cecc">[email&#160;protected]</span></a>
       </div>
 
       <div class="site-foot__col">
