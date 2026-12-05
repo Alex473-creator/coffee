@@ -32,7 +32,6 @@
    1. ТОКЕНЫ
    ============================================================ */
 :root {
-  /* тёплый песочный фон вместо серого */
   --bg:            #ded8cd;
   --surface:       #eae5db;
   --surface-deep:  #d2cabc;
@@ -355,6 +354,31 @@ button { font: inherit; color: inherit; }
 .btn--ghost { border-color: var(--accent-2); color: var(--accent-2); }
 .btn--ghost:hover { background: var(--accent-2); border-color: var(--accent-2); color: #f6f3ec; }
 
+/* фото в хиро */
+.hero__photo {
+  position: relative;
+  width: 100%;
+  max-width: min(1120px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--surface-deep);
+  box-shadow:
+    0 0 0 1px rgba(77, 107, 74, .12),
+    0 40px 80px -60px rgba(23, 21, 15, .85);
+}
+.hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(107, 138, 99, .08), rgba(74, 47, 34, .16));
+  pointer-events: none;
+}
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 620px) { .hero__photo { aspect-ratio: 4 / 3; } }
+
 .hero__meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -668,6 +692,32 @@ button { font: inherit; color: inherit; }
 }
 .delivery__phone:hover { border-color: var(--accent-2-soft); color: #dfe6d7; }
 .delivery__hours { font-size: var(--f-sm); color: rgba(240,236,226,.62); line-height: 1.5; }
+
+/* три преимущества доставки — заполняют низ контейнера */
+.delivery__features {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 32px);
+  margin-top: clamp(6px, 1vw, 12px);
+  padding-top: clamp(16px, 1.6vw, 26px);
+  border-top: 1px solid rgba(240,236,226,.22);
+}
+.delivery__features li { display: grid; gap: 6px; align-content: start; }
+.delivery__features b {
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(13px, 1vw, 17px);
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  color: #f0ece2;
+}
+.delivery__features span { font-size: var(--f-sm); color: rgba(240,236,226,.68); line-height: 1.5; }
+@media (max-width: 760px) {
+  .delivery__features { grid-template-columns: 1fr; gap: 14px; }
+  .delivery__features li + li { padding-top: 14px; border-top: 1px solid rgba(240,236,226,.14); }
+}
+
 @media (max-width: 900px) {
   .delivery { grid-template-columns: 1fr; align-items: start; }
   .delivery__body, .delivery__side { grid-column: 1 / -1; }
@@ -924,6 +974,12 @@ button { font: inherit; color: inherit; }
         <a class="btn btn--solid" href="#menu">Смотреть меню</a>
         <a class="btn btn--ghost" href="#delivery">Доставка</a>
       </div>
+      <figure class="hero__photo reveal">
+        <img src="referense.jpg"
+             alt="Кофейня на Гагарина, 10 — зал и витрина"
+             width="1600" height="900" fetchpriority="high"
+             onerror="this.closest('figure').remove()">
+      </figure>
       <dl class="hero__meta">
         <div>
           <dt>Рейтинг</dt>
@@ -986,11 +1042,11 @@ button { font: inherit; color: inherit; }
         <p class="sec__note">Цены в рублях. Сироп и добавки — к любому напитку.</p>
       </div>
 
-      <!-- Кофе: без фото, 6 позиций на всю ширину -->
+      <!-- Кофе: без фото -->
       <div class="cat">
         <div class="cat__head">
           <h3 class="cat__name"><i>01</i> Кофе</h3>
-          <p class="cat__note">На эспрессо-основе</p>
+          <p class="cat__note">На эспрессо-основе и сливках</p>
         </div>
         <div class="cards cards--text">
           <article class="card reveal">
@@ -1027,6 +1083,30 @@ button { font: inherit; color: inherit; }
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">Матча-латте</h4><span class="card__dots"></span><span class="card__price">139 ₽</span></div>
               <p class="card__desc">300 мл, без кофеина</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <div class="card__row"><h4 class="card__name">Раф сникерс</h4><span class="card__dots"></span><span class="card__price">229 ₽</span></div>
+              <p class="card__desc">Сливки, шоколад, карамель, арахис</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <div class="card__row"><h4 class="card__name">Кэт раф</h4><span class="card__dots"></span><span class="card__price">229 ₽</span></div>
+              <p class="card__desc">Фирменный раф на сливках</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <div class="card__row"><h4 class="card__name">Мятный цветок</h4><span class="card__dots"></span><span class="card__price">229 ₽</span></div>
+              <p class="card__desc">Сливки, мята, белый шоколад</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__body">
+              <div class="card__row"><h4 class="card__name">Ореховый раф</h4><span class="card__dots"></span><span class="card__price">229 ₽</span></div>
+              <p class="card__desc">Сливки, лесной орех, корица</p>
             </div>
           </article>
         </div>
@@ -1124,6 +1204,21 @@ button { font: inherit; color: inherit; }
             Сб 09:00–23:00 · Вс 09:00–22:00
           </p>
         </div>
+
+        <ul class="delivery__features">
+          <li>
+            <b>Быстрая доставка</b>
+            <span>Собираем заказ за 10–15 минут и везём по городу — обычно курьер у двери в течение получаса.</span>
+          </li>
+          <li>
+            <b>Кофе не остынет</b>
+            <span>Напитки уезжают в двойных термостаканах с плотной крышкой: температура держится всю дорогу.</span>
+          </li>
+          <li>
+            <b>Сэндвичи — в термосумке</b>
+            <span>Едут отдельно от напитков: не размокнут, не остынут и приедут такими же, как на витрине.</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1282,7 +1377,7 @@ button { font: inherit; color: inherit; }
       <div class="site-foot__col">
         <h3>Связаться</h3>
         <a href="tel:+79823483727">+7 982 348-37-27</a>
-        <a href="/cdn-cgi/l/email-protection#3855514a5941677978574d4c54575753165b5755"><span class="__cf_email__" data-cfemail="81ece8f3e0f8dec0c1eef4f5edeeeeeaafe2eeec">[email&#160;protected]</span></a>
+        <a href="/cdn-cgi/l/email-protection#d9b4b0abb8a0869899b6acadb5b6b6b2f7bab6b4"><span class="__cf_email__" data-cfemail="513c382330280e10113e24253d3e3e3a7f323e3c">[email&#160;protected]</span></a>
       </div>
 
       <div class="site-foot__col">
@@ -1416,7 +1511,16 @@ var CONFIG = {
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   }
 
-  /* ---------- 5. ФОЛБЭК ДЛЯ ЕЩЁ НЕ ПОСТАВЛЕННЫХ ФОТО ---------- */
+  /* ---------- 5. ФОТО ХИРО: если файла нет — убираем слот ---------- */
+  var heroPhoto = document.querySelector('.hero__photo img');
+  if (heroPhoto) {
+    heroPhoto.addEventListener('error', function () {
+      var fig = heroPhoto.closest('figure');
+      if (fig) fig.remove();
+    });
+  }
+
+  /* ---------- 6. ФОЛБЭК ДЛЯ ЕЩЁ НЕ ПОСТАВЛЕННЫХ ФОТО ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('img[data-fallback]'), function (img) {
     img.addEventListener('error', function () { img.remove(); });
   });
