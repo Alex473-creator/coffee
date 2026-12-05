@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кофейня на Гагарина, 10 — Магнитогорск</title>
 <meta name="description" content="Кофейня в Магнитогорске, ул. Гагарина, 10. Кофе с 7:45, сэндвичи, сиропы и добавки. Доставка — по телефону +7 982 348-37-27.">
-<meta name="theme-color" content="#c4c4c4">
+<meta name="theme-color" content="#ded8cd">
 <meta name="color-scheme" content="light">
 
 <script>
@@ -32,14 +32,21 @@
    1. ТОКЕНЫ
    ============================================================ */
 :root {
-  --bg:            #c4c4c4;
-  --surface:       #d2d2d2;
-  --surface-deep:  #b0b0b0;
-  --line:          #a8a8a8;
-  --ink:           #141414;
-  --ink-muted:     #4a4a4a;
+  /* тёплый песочный фон вместо серого */
+  --bg:            #ded8cd;
+  --surface:       #eae5db;
+  --surface-deep:  #d2cabc;
+  --line:          #b7ae9d;
+  --ink:           #17150f;
+  --ink-muted:     #55503f;
+
+  /* цвет 1 — кофе */
   --accent:        #4a2f22;
   --accent-soft:   #5c3c2c;
+
+  /* цвет 2 — шалфейный зелёный */
+  --accent-2:      #4d6b4a;
+  --accent-2-soft: #6b8a63;
 
   --max:   2400px;
   --pad:   clamp(20px, 5.5vw, 240px);
@@ -69,7 +76,12 @@ html.no-scroll,
 html.no-scroll body { overflow: hidden; height: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(115% 70% at 8% 0%, rgba(77, 107, 74, .16), transparent 58%),
+    radial-gradient(95% 65% at 92% 12%, rgba(74, 47, 34, .10), transparent 55%),
+    radial-gradient(120% 80% at 50% 100%, rgba(107, 138, 99, .10), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: var(--f-body);
@@ -83,8 +95,8 @@ h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-::selection { background: var(--accent); color: #e8e2dd; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--accent-2); color: #f0ece2; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px;
@@ -115,7 +127,7 @@ button { font: inherit; color: inherit; }
   font-size: var(--f-xs);
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--accent-2);
   font-weight: 500;
 }
 
@@ -205,7 +217,7 @@ button { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 800;
-  background: rgba(196, 196, 196, .86);
+  background: rgba(222, 216, 205, .84);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
   border-bottom: 1px solid var(--line);
@@ -248,7 +260,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 1px;
-  background: var(--accent);
+  background: var(--accent-2);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .3s var(--ease);
@@ -267,7 +279,7 @@ button { font: inherit; color: inherit; }
   transition: background .2s ease, color .2s ease;
 }
 .nav__cta::after { display: none; }
-.nav__cta:hover { background: var(--accent); color: #e8e2dd; }
+.nav__cta:hover { background: var(--accent); color: #f0ece2; }
 
 @media (max-width: 860px) {
   .nav a:not(.nav__cta) { display: none; }
@@ -275,15 +287,32 @@ button { font: inherit; color: inherit; }
 }
 
 /* ============================================================
-   6. HERO
+   6. HERO — плотнее прижат к «О нас»
    ============================================================ */
 .hero {
-  min-height: calc(100svh - clamp(58px, 5vw, 96px));
+  min-height: calc(90svh - clamp(58px, 5vw, 96px));
   display: grid;
   align-items: center;
-  padding-block: clamp(48px, 6vw, 120px);
+  padding-block: clamp(32px, 4vw, 84px) clamp(16px, 1.8vw, 36px);
 }
-.hero__inner { text-align: center; display: grid; gap: clamp(20px, 2.4vw, 48px); }
+.hero__inner {
+  text-align: center;
+  display: grid;
+  gap: clamp(18px, 2vw, 40px);
+  position: relative;
+}
+.hero__inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 46%;
+  width: min(1100px, 118%);
+  height: min(680px, 118%);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(107, 138, 99, .26), rgba(107, 138, 99, 0) 72%);
+  pointer-events: none;
+}
 .hero__title {
   font-family: "Unbounded", sans-serif;
   font-size: var(--f-h1);
@@ -321,17 +350,18 @@ button { font: inherit; color: inherit; }
   color: var(--accent);
   transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
-.btn--solid { background: var(--accent); color: #e8e2dd; }
-.btn--solid:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
-.btn--ghost:hover { background: var(--accent); color: #e8e2dd; }
+.btn--solid { background: var(--accent); color: #f0ece2; }
+.btn--solid:hover { background: var(--accent-2); border-color: var(--accent-2); color: #f6f3ec; }
+.btn--ghost { border-color: var(--accent-2); color: var(--accent-2); }
+.btn--ghost:hover { background: var(--accent-2); border-color: var(--accent-2); color: #f6f3ec; }
 
 .hero__meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
   border-top: 1px solid var(--line);
-  padding-top: clamp(20px, 2vw, 36px);
-  margin-top: clamp(8px, 1.5vw, 24px);
+  padding-top: clamp(18px, 1.8vw, 32px);
+  margin-top: clamp(4px, 1vw, 16px);
   text-align: center;
 }
 .hero__meta dt {
@@ -353,6 +383,9 @@ button { font: inherit; color: inherit; }
   .hero__meta { grid-template-columns: 1fr; gap: 20px; }
   .hero__meta > div + div { border-top: 1px solid var(--line); padding-top: 20px; }
 }
+
+/* «О нас» подтягиваем к хиро */
+#about { padding-top: clamp(24px, 2.4vw, 56px); }
 
 /* ============================================================
    7. ЗЕРКАЛЬНЫЕ ДВУХКОЛОНОЧНЫЕ БЛОКИ
@@ -392,7 +425,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   inset: 0;
   background-image:
-    repeating-linear-gradient(45deg, rgba(20,20,20,.055) 0 1px, transparent 1px 14px);
+    repeating-linear-gradient(45deg, rgba(23,21,15,.05) 0 1px, transparent 1px 14px);
   pointer-events: none;
 }
 .frame__label {
@@ -469,8 +502,8 @@ button { font: inherit; color: inherit; }
   font-style: normal;
   font-size: var(--f-xs);
   letter-spacing: .14em;
-  color: var(--accent);
-  font-weight: 500;
+  color: var(--accent-2);
+  font-weight: 600;
 }
 .cat__note { font-size: var(--f-sm); color: var(--ink-muted); text-align: right; }
 
@@ -488,7 +521,7 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
   transition: border-color .25s ease, transform .35s var(--ease);
 }
-.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.card:hover { border-color: var(--accent-2); transform: translateY(-3px); }
 .card__media {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -500,7 +533,7 @@ button { font: inherit; color: inherit; }
 .card__media::before {
   content: "";
   position: absolute; inset: 0;
-  background-image: repeating-linear-gradient(-45deg, rgba(20,20,20,.05) 0 1px, transparent 1px 12px);
+  background-image: repeating-linear-gradient(-45deg, rgba(23,21,15,.05) 0 1px, transparent 1px 12px);
 }
 .card__ph {
   position: relative;
@@ -549,6 +582,16 @@ button { font: inherit; color: inherit; }
 }
 .card__desc { font-size: var(--f-sm); color: var(--ink-muted); line-height: 1.4; }
 
+/* карточки без фото — крупнее и растянутые */
+.cards--text .card__body {
+  padding: clamp(18px, 1.6vw, 32px);
+  gap: clamp(8px, .8vw, 14px);
+  justify-content: center;
+}
+.cards--text .card__name { font-size: clamp(14px, 1.05vw, 19px); }
+.cards--text .card__price { font-size: clamp(14px, 1.05vw, 19px); }
+.cards--text .card__desc { font-size: clamp(12px, .82vw, 16px); }
+
 /* прайс-лист (сиропы, добавки) */
 .pricelist {
   display: grid;
@@ -571,6 +614,7 @@ button { font: inherit; color: inherit; }
   color: var(--accent);
   white-space: nowrap;
 }
+.pricelist li .pl__price.is-free { color: var(--accent-2); }
 .menu__foot {
   margin-top: clamp(32px, 3vw, 64px);
   padding-top: clamp(20px, 2vw, 32px);
@@ -584,45 +628,46 @@ button { font: inherit; color: inherit; }
 }
 
 /* ============================================================
-   10. ДОСТАВКА
+   10. ДОСТАВКА — компактный блок без кнопок
    ============================================================ */
 .delivery {
   background: var(--accent);
-  color: #e8e2dd;
+  color: #f0ece2;
   border-radius: 2px;
-  padding: clamp(28px, 4vw, 88px);
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: clamp(24px, 2.8vw, 56px);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 56px);
+  gap: clamp(20px, 2.2vw, 40px);
   align-items: end;
 }
-.delivery__body { grid-column: 1 / span 7; display: grid; gap: clamp(14px, 1.4vw, 24px); }
-.delivery__side { grid-column: 9 / span 4; display: grid; gap: 12px; align-content: end; }
-.delivery .eyebrow { color: rgba(232,226,221,.72); }
+.delivery__body { grid-column: 1 / span 7; display: grid; gap: clamp(12px, 1.2vw, 20px); }
+.delivery__side { grid-column: 9 / span 4; display: grid; gap: 10px; align-content: end; }
+.delivery .eyebrow { color: rgba(107, 138, 99, .95); }
 .delivery__title {
   font-family: "Unbounded", sans-serif;
-  font-size: clamp(26px, 3.2vw, 68px);
+  font-size: clamp(22px, 2.4vw, 46px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -.03em;
 }
-.delivery__text { color: rgba(232,226,221,.86); max-width: 46ch; font-size: var(--f-lead); }
+.delivery__text { color: rgba(240,236,226,.82); max-width: 44ch; font-size: var(--f-body); line-height: 1.5; }
 .delivery__phone {
   display: inline-block;
   font-family: "Unbounded", sans-serif;
-  font-size: clamp(19px, 5.4vw, 72px);
+  font-size: clamp(18px, 3.6vw, 46px);
   font-weight: 400;
   letter-spacing: -.035em;
   line-height: 1;
-  border-bottom: 1px solid rgba(232,226,221,.4);
+  border-bottom: 1px solid rgba(240,236,226,.35);
   padding-bottom: 6px;
-  transition: border-color .2s ease, opacity .2s ease;
+  transition: border-color .2s ease, color .2s ease;
   white-space: nowrap;
+  color: #f0ece2;
 }
-.delivery__phone:hover { border-color: #e8e2dd; }
-.delivery .btn { border-color: rgba(232,226,221,.55); color: #e8e2dd; }
-.delivery .btn:hover { background: #e8e2dd; color: var(--accent); border-color: #e8e2dd; }
-.delivery__hours { font-size: var(--f-sm); color: rgba(232,226,221,.66); line-height: 1.5; }
+.delivery__phone:hover { border-color: var(--accent-2-soft); color: #dfe6d7; }
+.delivery__hours { font-size: var(--f-sm); color: rgba(240,236,226,.62); line-height: 1.5; }
 @media (max-width: 900px) {
   .delivery { grid-template-columns: 1fr; align-items: start; }
   .delivery__body, .delivery__side { grid-column: 1 / -1; }
@@ -644,7 +689,9 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: 2px;
   padding: clamp(20px, 1.9vw, 40px);
+  transition: border-color .25s ease;
 }
+.review:hover { border-color: var(--accent-2-soft); }
 .review__stars { display: flex; gap: 3px; color: var(--accent); letter-spacing: 0; font-size: 13px; }
 .review__text { font-size: var(--f-body); line-height: 1.5; text-wrap: pretty; }
 .review__src {
@@ -659,6 +706,7 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   gap: 10px;
 }
+.review__src span:last-child { color: var(--accent-2); }
 .reviews__foot {
   display: flex;
   flex-wrap: wrap;
@@ -683,9 +731,9 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: 8px;
   font-size: var(--f-sm);
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent-2);
   padding-bottom: 3px;
-  color: var(--accent);
+  color: var(--accent-2);
   transition: gap .25s var(--ease);
 }
 .link-arrow:hover { gap: 14px; }
@@ -705,7 +753,7 @@ button { font: inherit; color: inherit; }
 .hours li span:first-child { color: var(--ink-muted); }
 .hours li b { font-weight: 500; margin-left: auto; }
 .hours li.is-today span:first-child,
-.hours li.is-today b { color: var(--accent); font-weight: 600; }
+.hours li.is-today b { color: var(--accent-2); font-weight: 600; }
 
 .info-block + .info-block { margin-top: clamp(24px, 2.4vw, 40px); }
 .info-block__t {
@@ -723,7 +771,7 @@ button { font: inherit; color: inherit; }
   letter-spacing: -.01em;
 }
 .info-block__v a { border-bottom: 1px solid var(--line); transition: border-color .2s ease; }
-.info-block__v a:hover { border-color: var(--accent); }
+.info-block__v a:hover { border-color: var(--accent-2); }
 .info-block__s { font-size: var(--f-sm); color: var(--ink-muted); margin-top: 4px; }
 
 .map {
@@ -732,9 +780,9 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   background: var(--surface-deep);
   overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(77, 107, 74, .14), 0 18px 44px -30px rgba(23, 21, 15, .55);
 }
-.map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); transition: filter .4s ease; }
-.map:hover iframe { filter: none; }
+.map iframe { width: 100%; height: 100%; border: 0; }
 @media (max-width: 1000px) { .map { aspect-ratio: 4 / 3; } }
 
 /* ============================================================
@@ -765,7 +813,7 @@ button { font: inherit; color: inherit; }
   width: fit-content;
   transition: color .2s ease;
 }
-.site-foot__col a:hover { color: var(--accent); }
+.site-foot__col a:hover { color: var(--accent-2); }
 .site-foot__col a::after {
   content: "";
   position: absolute; left: 0; right: 0; bottom: 1px;
@@ -845,7 +893,6 @@ button { font: inherit; color: inherit; }
 <!-- ============ ХЕДЕР ============ -->
 <header class="site-head">
   <div class="wrap site-head__inner">
-    <!-- TODO: замените название на своё -->
     <a class="brand" href="#top">
       Кофейня
       <small>Гагарина, 10 · Магнитогорск</small>
@@ -887,14 +934,14 @@ button { font: inherit; color: inherit; }
           <dd>Пн–Вс с 7:45</dd>
         </div>
         <div>
-          <dt>Доставка</dt>
+          <dt>Телефон</dt>
           <dd>+7 982 348-37-27</dd>
         </div>
       </dl>
     </div>
   </section>
 
-  <!-- ============ О КОФЕЙНЕ (изображение слева, текст справа) ============ -->
+  <!-- ============ О КОФЕЙНЕ ============ -->
   <section class="sec" id="about">
     <div class="wrap">
       <div class="sec__head">
@@ -939,66 +986,44 @@ button { font: inherit; color: inherit; }
         <p class="sec__note">Цены в рублях. Сироп и добавки — к любому напитку.</p>
       </div>
 
-      <!-- Кофе -->
+      <!-- Кофе: без фото, 6 позиций на всю ширину -->
       <div class="cat">
         <div class="cat__head">
           <h3 class="cat__name"><i>01</i> Кофе</h3>
           <p class="cat__note">На эспрессо-основе</p>
         </div>
-        <div class="cards">
+        <div class="cards cards--text">
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span>
-              <!-- <img src="img/menu/espresso.jpg" alt="Эспрессо" loading="lazy" data-fallback> -->
-            </div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">Эспрессо</h4><span class="card__dots"></span><span class="card__price">69 ₽</span></div>
               <p class="card__desc">30 мл, двойной шот</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">Американо</h4><span class="card__dots"></span><span class="card__price">89 ₽</span></div>
               <p class="card__desc">200 / 300 мл</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">Капучино</h4><span class="card__dots"></span><span class="card__price">99 ₽</span></div>
               <p class="card__desc">200 / 300 мл, густая пена</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
-            <div class="card__body">
-              <div class="card__row"><h4 class="card__name">Латте</h4><span class="card__dots"></span><span class="card__price">109 ₽</span></div>
-              <p class="card__desc">300 / 400 мл</p>
-            </div>
-          </article>
-          <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
-            <div class="card__body">
-              <div class="card__row"><h4 class="card__name">Флэт уайт</h4><span class="card__dots"></span><span class="card__price">119 ₽</span></div>
-              <p class="card__desc">180 мл, двойной эспрессо</p>
-            </div>
-          </article>
-          <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">Раф</h4><span class="card__dots"></span><span class="card__price">129 ₽</span></div>
               <p class="card__desc">Сливки, ванильный сахар</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">Мокачино</h4><span class="card__dots"></span><span class="card__price">129 ₽</span></div>
               <p class="card__desc">Кофе, шоколад, молоко</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">Матча-латте</h4><span class="card__dots"></span><span class="card__price">139 ₽</span></div>
               <p class="card__desc">300 мл, без кофеина</p>
@@ -1007,36 +1032,32 @@ button { font: inherit; color: inherit; }
         </div>
       </div>
 
-      <!-- Сэндвичи -->
+      <!-- Сэндвичи: без фото -->
       <div class="cat">
         <div class="cat__head">
           <h3 class="cat__name"><i>02</i> Сэндвичи</h3>
           <p class="cat__note">Готовим с утра, разогреваем при вас</p>
         </div>
-        <div class="cards">
+        <div class="cards cards--text">
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">С курицей</h4><span class="card__dots"></span><span class="card__price">189 ₽</span></div>
               <p class="card__desc">Курица, сыр, соус, томат</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">С ветчиной</h4><span class="card__dots"></span><span class="card__price">179 ₽</span></div>
               <p class="card__desc">Ветчина, сыр, горчичный соус</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">С тунцом</h4><span class="card__dots"></span><span class="card__price">199 ₽</span></div>
               <p class="card__desc">Тунец, огурец, лёгкий майонез</p>
             </div>
           </article>
           <article class="card reveal">
-            <div class="card__media"><span class="card__ph">Фото</span></div>
             <div class="card__body">
               <div class="card__row"><h4 class="card__name">С моцареллой</h4><span class="card__dots"></span><span class="card__price">169 ₽</span></div>
               <p class="card__desc">Моцарелла, томат, базилик</p>
@@ -1065,11 +1086,13 @@ button { font: inherit; color: inherit; }
       <div class="cat">
         <div class="cat__head">
           <h3 class="cat__name"><i>04</i> Добавки</h3>
-          <p class="cat__note">Корица и сахар — бесплатно</p>
+          <p class="cat__note">Специи и сахар — бесплатно</p>
         </div>
         <ul class="pricelist">
-          <li><span class="pl__name">Корица</span><span class="pl__dots"></span><span class="pl__price">0 ₽</span></li>
-          <li><span class="pl__name">Сахар</span><span class="pl__dots"></span><span class="pl__price">0 ₽</span></li>
+          <li><span class="pl__name">Корица</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
+          <li><span class="pl__name">Кардамон</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
+          <li><span class="pl__name">Мускатный орех</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
+          <li><span class="pl__name">Сахар</span><span class="pl__dots"></span><span class="pl__price is-free">0 ₽</span></li>
           <li><span class="pl__name">Какао-топпинг</span><span class="pl__dots"></span><span class="pl__price">20 ₽</span></li>
           <li><span class="pl__name">Маршмеллоу</span><span class="pl__dots"></span><span class="pl__price">40 ₽</span></li>
         </ul>
@@ -1096,8 +1119,6 @@ button { font: inherit; color: inherit; }
           <a class="delivery__phone" href="tel:+79823483727">+7 982 348-37-27</a>
         </div>
         <div class="delivery__side">
-          <a class="btn" href="tel:+79823483727">Позвонить</a>
-          <a class="btn" href="https://wa.me/79823483727" target="_blank" rel="noopener">WhatsApp</a>
           <p class="delivery__hours">
             Пн–Чт 07:45–22:00 · Пт 07:45–23:00<br>
             Сб 09:00–23:00 · Вс 09:00–22:00
@@ -1152,6 +1173,24 @@ button { font: inherit; color: inherit; }
           </p>
           <div class="review__src"><span>Яндекс Карты</span><span>Напитки</span></div>
         </article>
+
+        <article class="review reveal">
+          <div class="review__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review__text">
+            «Забегаю перед сменой почти каждое утро: успеваю взять капучино
+            и сэндвич, очереди нет, всё быстро и по-доброму».
+          </p>
+          <div class="review__src"><span>Яндекс Карты</span><span>Завтраки</span></div>
+        </article>
+
+        <article class="review reveal">
+          <div class="review__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review__text">
+            «Уютно, музыка не громкая, можно спокойно посидеть с ноутбуком.
+            Матча здесь настоящая, а не порошок с сахаром».
+          </p>
+          <div class="review__src"><span>Яндекс Карты</span><span>Атмосфера</span></div>
+        </article>
       </div>
 
       <div class="reviews__foot">
@@ -1168,7 +1207,7 @@ button { font: inherit; color: inherit; }
     </div>
   </section>
 
-  <!-- ============ ЛОКАЦИЯ ============ -->
+  <!-- ============ ЛОКАЦИЯ (карта слева, текст справа) ============ -->
   <section class="sec" id="location">
     <div class="wrap">
       <div class="sec__head">
@@ -1177,7 +1216,18 @@ button { font: inherit; color: inherit; }
         <p class="sec__note">Ленинский район, первый этаж. Вход со стороны улицы.</p>
       </div>
 
-      <div class="split split--mirror">
+      <div class="split">
+        <div class="split__media reveal">
+          <div class="map">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ol=biz&amp;oid=224488206226&amp;z=17"
+              title="Кофейня на карте: Магнитогорск, ул. Гагарина, 10"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
         <div class="split__body reveal">
           <div class="info-block">
             <p class="info-block__t">Адрес</p>
@@ -1196,26 +1246,14 @@ button { font: inherit; color: inherit; }
           </div>
 
           <div class="info-block">
-            <p class="info-block__t">Телефон кофейни</p>
-            <p class="info-block__v"><a href="tel:+79323060661">+7 932 306-06-61</a></p>
-            <p class="info-block__s">Доставка: <a href="tel:+79823483727">+7 982 348-37-27</a></p>
+            <p class="info-block__t">Телефон</p>
+            <p class="info-block__v"><a href="tel:+79823483727">+7 982 348-37-27</a></p>
           </div>
 
           <div class="info-block">
             <a class="link-arrow" href="https://yandex.ru/maps/-/CXDyqTLL" target="_blank" rel="noopener">
               Построить маршрут →
             </a>
-          </div>
-        </div>
-
-        <div class="split__media reveal">
-          <div class="map">
-            <iframe
-              src="https://yandex.ru/map-widget/v1/?ol=biz&amp;oid=224488206226&amp;z=17"
-              title="Кофейня на карте: Магнитогорск, ул. Гагарина, 10"
-              loading="lazy"
-              allowfullscreen
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
@@ -1243,14 +1281,12 @@ button { font: inherit; color: inherit; }
 
       <div class="site-foot__col">
         <h3>Связаться</h3>
-        <a href="tel:+79323060661">+7 932 306-06-61</a>
         <a href="tel:+79823483727">+7 982 348-37-27</a>
-        <a href="/cdn-cgi/l/email-protection#ed80849f8c94b2acad82989981828286c38e8280"><span class="__cf_email__" data-cfemail="8ae7e3f8ebf3d5cbcae5fffee6e5e5e1a4e9e5e7">[email&#160;protected]</span></a>
+        <a href="/cdn-cgi/l/email-protection#3855514a5941677978574d4c54575753165b5755"><span class="__cf_email__" data-cfemail="81ece8f3e0f8dec0c1eef4f5edeeeeeaafe2eeec">[email&#160;protected]</span></a>
       </div>
 
       <div class="site-foot__col">
         <h3>Соцсети</h3>
-        <!-- TODO: подставьте ссылки на ВК и Telegram -->
         <a href="#" rel="noopener">ВКонтакте</a>
         <a href="https://wa.me/79823483727" target="_blank" rel="noopener">WhatsApp</a>
         <a href="#" rel="noopener">Telegram</a>
@@ -1312,19 +1348,16 @@ var CONFIG = {
   if (intro && !html.classList.contains('intro-done')) {
     html.classList.add('no-scroll');
 
-    // выбор ролика под устройство
     var isMobile = window.matchMedia(CONFIG.mobileQuery).matches;
     var src = isMobile ? CONFIG.videoMobile : CONFIG.videoDesktop;
     video.src = src;
     video.muted = true;
 
-    // сессия пишется в момент старта, а не в конце
     var startPlay = video.play();
     if (startPlay && typeof startPlay.then === 'function') {
       startPlay.then(function () {
         store(CONFIG.storageKey);
       }).catch(function () {
-        // автоплей заблокирован — сразу даём кнопку
         showSkip();
         store(CONFIG.storageKey);
       });
@@ -1335,7 +1368,6 @@ var CONFIG = {
     function showSkip() {
       if (!skipBtn) return;
       skipBtn.hidden = false;
-      // следующий кадр, чтобы сработал transition
       requestAnimationFrame(function () {
         requestAnimationFrame(function () { skipBtn.classList.add('is-ready'); });
       });
